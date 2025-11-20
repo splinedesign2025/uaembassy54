@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>دعوة | عيد الاتحاد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Arabic", sans-serif;
+      background: linear-gradient(160deg, #d0edf4 0%, #9ec4cf 40%, #245366 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: #0b1b26;
+      padding: 24px;
+      gap: 18px;
+    }
+
+    .card {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+    }
+
+    @media (max-width: 800px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual {
+      position: relative;
+      background: #cbe2ea;
+      overflow: hidden;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.75), transparent 55%);
+      pointer-events: none;
+    }
+
+    .visual-inner {
+      padding: 32px 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .visual-header {
+      text-align: center;
+    }
+
+    .visual-header h2 {
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      color: #324956;
+    }
+
+    .visual-header h1 {
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    .visual-header .sub-en {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #486777;
+    }
+
+    .visual-date {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: #234153;
+    }
+
+    .visual-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #455a66;
+      margin-top: 20px;
+    }
+
+    .content {
+      padding: 20px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content-image-only .invite-image {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .content-image-only .invite-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Map + footer under the card */
+    .map-wrapper {
+      max-width: 900px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #dde8ee;
+      background: #f5fafc;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #32424c;
+    }
+
+    .map-header a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #215372;
+    }
+
+    .map-frame {
+      border: none;
+      width: 100%;
+      height: 220px;
+    }
+
+    .footer-info {
+      max-width: 900px;
+      width: 100%;
+      font-size: 11px;
+      color: #f5fafc;
+      text-align: start;
+      line-height: 1.6;
+    }
+  </style>
+
+  <script>
+    // Auto-download the ICS file as soon as the page loads
+    window.addEventListener("load", function () {
+      const link = document.createElement("a");
+      link.href = "eid-al-etihad.ics";   // your ICS file
+      link.download = "Eid-al-Etihad.ics";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  </script>
+</head>
+
+<body>
+  <div class="card">
+    <!-- LEFT: header text -->
+    <div class="visual">
+      <div class="visual-inner">
+        <div class="visual-header">
+          <h2>دعوة لحضور حفل استقبال</h2>
+          <h1>عيد الاتحاد</h1>
+          <div class="sub-en">EID AL ETIHAD</div>
+          <div class="visual-date">
+            <span>02 ديسمبر 2025</span>
+            <span>•</span>
+            <span>6:30 مساءً</span>
+          </div>
+        </div>
+
+        <div class="visual-footer">
+          دولة الإمارات العربية المتحدة<br />
+          FOUR SEASONS Gammarth – تونس
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: image only -->
+    <div class="content content-image-only">
+      <div class="invite-image">
+        <!-- Your exact image file -->
+        <img src="what1.png" alt="دعوة عيد الاتحاد" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Map under the invite -->
+  <div class="map-wrapper">
+    <div class="map-header">
+      <span>موقع الحدث على الخريطة</span>
+      <a href="https://maps.google.com/?q=Four+Seasons+Hotel+Tunis" target="_blank" rel="noopener">
+        فتح في الخرائط
+      </a>
+    </div>
+
+    <iframe
+      class="map-frame"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3223.6135327354973!2d10.2809!3d36.9333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13029f0f86d6090b%3A0x9f9db9346b8b5d2b!2sFour%20Seasons%20Hotel%20Tunis!5e0!3m2!1sen!2stn!4v0000000000000"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="footer-info">
+    هذه الدعوة رقمية، وعند مسح رمز الاستجابة السريعة (QR) سيتم توجيهكم إلى
+    هذه الصفحة لإضافة الحدث إلى التقويم الخاص بكم وعرض موقع الحفل.
+  </div>
+</body>
+</html>
